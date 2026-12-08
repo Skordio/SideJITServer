@@ -73,7 +73,7 @@ Instructions just ripped from [SideJITServer](https://github.com/nythepegasus/Si
 
 0. Download the latest SideJITServer from the [releases](https://github.com/nythepegasus/SideJITServer/releases)
    
-1. (I just do this in the Windows system because it's easier for me) Create a SideJITServer directory (folder) somewhere. Perhaps ```C:\Users\USERNAME\SideJITServer``` (where USERNAME is your user...name.) In Windows CMD you make a directory just like Linux. eg: ```mkdir C:\Users\USERNAME\SideJITServer``` would make the example directory I mentioned. Obviously use your own username. Extract the SideJITServer.zip archive to your directory at the root level of it. So if you go into the example directory you will see files such as "requirements.txt" and "compose.yaml" and such. Cut/paste the files/folders if you need to. Or leave the dir structure messed up...up to you.
+1. (I just do this in the Windows system because it's easier for me) Create a SideJITServer directory (folder) somewhere. Perhaps ```C:\Users\USERNAME\SideJITServer``` (where USERNAME is your user...name.) In Windows CMD you make a directory just like Linux. eg: ```mkdir C:\Users\USERNAME\SideJITServer``` would make the example directory I mentioned. Obviously use your own username. Extract the SideJITServer.zip archive to your directory at the root level of it. So if you go into the example directory you will see files such as "pyproject.toml" and "compose.yaml" and such. Cut/paste the files/folders if you need to. Or leave the dir structure messed up...up to you.
    
 2. ```cd C:\Users\USERNAME\SideJITServer``` to get to the example directory inside your administrator CMD
    
@@ -93,7 +93,7 @@ Instructions just ripped from [SideJITServer](https://github.com/nythepegasus/Si
  
 6. Now install the required packages 
  
-   ```pip3 install -r requirements.txt```
+   ```pip3 install -e .```
    
 7. That takes a minute or so to download a bunch of stuff. Then run 
   
@@ -208,7 +208,7 @@ For some reason, after an iOS update, the program throws a bunch of errors. Ther
 2. Change directory ```cd C:\Users\USERNAME\SideJITServer```
 3. Setup venv ```python3 -m venv venv```
 4. Activate ```.\venv\Scripts\Activate.bat```
-5. Install packages ```pip3 install -r requirements.txt```
+5. Install packages ```pip3 install -e .```
 6. Install SideJITServer ```pip3 install SideJITServer```
 7. Check install is working ```SideJITServer --version```
 

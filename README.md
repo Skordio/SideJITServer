@@ -4,6 +4,49 @@ This project allows you to start a server that wirelessly or via USB gives you J
 ## How to get this running (Run with Administrator!)
 
 ### Option 1: Python install
+
+Dependencies live in `pyproject.toml` and are locked in `uv.lock`.
+
+#### With uv (recommended)
+```sh
+# Install uv if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
+uv sync
+
+# Run inside the project, without activating anything
+uv run SideJITServer --version
+```
+`uv sync` creates `.venv` and installs the exact versions from `uv.lock`.
+Run `uv sync` again after pulling changes that touch `pyproject.toml` or `uv.lock`.
+
+#### Day-to-day running with uv
+
+Run from the project directory, in a terminal **opened as Administrator** (macOS/Linux: prefix with `sudo`).
+
+```sh
+# First run, or after re-pairing the device
+uv run SideJITServer --pair
+
+# Every run after the device is paired
+uv run SideJITServer
+```
+
+`uv run` finds the project from the nearest `pyproject.toml` and uses the locked `.venv`, so there is no activation
+step and no need to activate before running. Activating a venv is only needed if you call `SideJITServer` directly.
+
+The device must be connected over USB. `--pair` waits for a device to appear, so it can sit on `No devices..` until
+you plug one in and tap Trust This PC. Once running, the server prints its address (for example
+`http://192.168.0.6:8080`); use that address in the shortcut below.
+
+Useful flags:
+
+```sh
+uv run SideJITServer -vv        # verbose / debug logging
+uv run SideJITServer -P 8090    # use a different port if 8080 is taken
+uv run SideJITServer -i         # enable the all_apps debug route
+uv run SideJITServer --help     # all options
+```
+
+#### With plain pip
 ```sh
 python3 -m venv venv # Run inside SideJITServer directory!
 
@@ -18,11 +61,8 @@ python3 -m venv venv # Run inside SideJITServer directory!
 # Windows but using Command Prompt/CMD
 .\venv\Scripts\Activate.bat
 
-# Now let's install all the required packages! (Make sure you're still inside venv!)
-# All OS
-pip3 install -r requirements.txt
-pip3 install SideJITServer
-# If you got an error saying pip3 not found just change pip3 to pip
+# Now let's install the package and its dependencies (Make sure you're still inside venv!)
+pip3 install -e .
 
 # Let's see if everything works (Make sure you're still inside venv!)
 SideJITServer --version
@@ -46,9 +86,9 @@ Download the correct executable, and run it as Administrator from your terminal 
 Python is not necessary for this approach.
 
 
-# How to use SideJITServer?
+## How to use SideJITServer?
 - Make sure your device is connected!
-- Make sure you're still inside the venv, if applicable!
+- Make sure you're still inside the venv, if applicable (not needed when using `uv run`)!
 - Common Knowledge
   
 Now run `SideJITServer --pair` and on your PC make sure you click on Trust this PC!

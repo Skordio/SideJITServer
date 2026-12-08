@@ -32,16 +32,18 @@ jobs:
         with:
           python-version: '3.12'
           architecture: 'x64' # optional x64 or x86. Defaults to x64 if not specified
-          cache: 'pip'
-          cache-dependency-path: |
-            **/requirements*.txt
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          cache-dependency-glob: uv.lock
+          python-version: '3.12'
 
       # Install dependencies
       - name: Install Dependencies and Build sdist
         run: |
-          pip install -r requirements.txt
-          pip install -U build setuptools
-          python -m build # create the sdist build to populate the __version__ var
+          uv sync --extra dev
+          uv run python -m build # create the sdist build to populate the __version__ var
 
       # Build python script into a standalone exe
       - name: Build Executable

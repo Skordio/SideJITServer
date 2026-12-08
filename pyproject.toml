@@ -26,7 +26,18 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3 :: Only",
 ]
-dynamic = ["dependencies", "version"]
+dependencies = [
+    "pymobiledevice3>=4.18.0,<4.19.0",
+    "zeroconf>=0.132.2,<0.133",
+    # pymobiledevice3 4.18.x imports ipsw_parser.img4, which was removed in
+    # ipsw_parser 1.4.0. Its own "ipsw_parser>=1.3.4" pin lets the resolver pick
+    # a newer release, so cap it here until pymobiledevice3 no longer needs it.
+    "ipsw_parser>=1.3.4,<1.4",
+    # pymobiledevice3 imports win32security (via osu/win_util.py) on Windows but
+    # does not declare pywin32 itself.
+    "pywin32>=306; sys_platform == 'win32'",
+]
+dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = ["build", "pylint"]
@@ -42,7 +53,6 @@ SideJITServer = "SideJITServer.__main__:start_server"
 package-data = { "SideJITServer" = [] }
 
 [tool.setuptools.dynamic]
-dependencies = { file = ["requirements.txt"] }
 version = {attr = "SideJITServer._version.__version__"}
 
 [tool.setuptools_scm]

@@ -26,8 +26,6 @@ FROM base as builder
 
 
 RUN apt update && apt install --no-install-recommends -y gcc build-essential libssl-dev git
-#RUN --mount=type=bind,source=requirements.txt,target=requirements.txt \
-#    python3 -m pip install --user --no-cache-dir -r requirements.txt && python3 -m pip install --user --no-cache-dir -U pip setuptools
 
 WORKDIR /app
 # Copy the source code into the container, and install it only for the user.
